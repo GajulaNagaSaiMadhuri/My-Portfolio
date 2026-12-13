@@ -9,9 +9,12 @@ I'm a third-year B.Tech Computer Science Engineering student interested in Java,
 ## Features
 
 - Modern dark-themed design
-- Responsive layout
+- Responsive layout for mobile, tablet, and desktop
+- Mobile hamburger navigation menu
 - About Me section
 - Technical Skills section
+- Dynamic project cards generated using JavaScript
+- Interactive project filters (All, HTML/CSS, JavaScript)
 - Featured Projects with GitHub links
 - Contact section with social links
 
@@ -19,8 +22,10 @@ I'm a third-year B.Tech Computer Science Engineering student interested in Java,
 
 - HTML5
 - CSS3
+- JavaScript
 - Flexbox
 - CSS Grid
+- Media Queries
 
 ## Sections
 
@@ -41,4 +46,4 @@ I'm a third-year B.Tech Computer Science Engineering student interested in Java,
 **Gajula Naga Sai Madhuri**
 
 - GitHub: https://github.com/GajulaNagaSaiMadhuri
-
+- Portfolio: https://gajulanagasaimadhuri.github.io/My-Portfolio/
