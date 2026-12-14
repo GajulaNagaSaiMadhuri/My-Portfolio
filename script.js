@@ -200,3 +200,132 @@ filterButtons.forEach(function(button) {
 });
 
 console.log("Dynamic projects loaded successfully!");
+/* =================================
+   WEEK 3 - FETCH GITHUB REPOSITORIES
+================================= */
+
+// GitHub API URL
+const githubAPI =
+    "https://api.github.com/users/GajulaNagaSaiMadhuri/repos";
+
+// Select repository container
+const reposContainer =
+    document.querySelector("#repos-container");
+
+// Fetch repositories
+async function fetchRepositories() {
+
+    try {
+
+        reposContainer.innerHTML = "<p>Loading repositories...</p>";
+
+        // Send API request
+        const response = await fetch(githubAPI);
+
+        // Check response
+        if (!response.ok) {
+            throw new Error("Failed to fetch repositories");
+        }
+
+        // Convert response into JSON
+        const repositories = await response.json();
+
+        // Display repositories
+        displayRepositories(repositories);
+
+    } catch (error) {
+
+        reposContainer.innerHTML =
+            "<p>Unable to load repositories. Please try again later.</p>";
+
+        console.error(error);
+
+    }
+
+}
+
+
+// Display repository cards
+// Display repository cards
+function displayRepositories(repositories) {
+
+    reposContainer.innerHTML = "";
+
+    // Custom descriptions for repositories without descriptions
+    const fallbackDescriptions = {
+
+        "Continuous-Biometric-Authenticator":
+            "A project focused on continuous biometric authentication and user verification.",
+
+        "Nutrition-advice":
+            "A nutrition-focused application designed to provide helpful food and dietary guidance."
+
+    };
+
+    repositories.forEach(function(repo) {
+
+        const repoCard = document.createElement("article");
+
+        repoCard.classList.add("repo-card");
+
+        const description =
+            repo.description ||
+            fallbackDescriptions[repo.name] ||
+            "A software development project available on GitHub.";
+
+        repoCard.innerHTML = `
+            <h3>${repo.name}</h3>
+
+            <p>${description}</p>
+
+            <p>Language: ${repo.language || "Not specified"}</p>
+
+            <a href="${repo.html_url}"
+               target="_blank"
+               rel="noopener noreferrer">
+               View Repository ↗
+            </a>
+        `;
+
+        reposContainer.appendChild(repoCard);
+
+    });
+
+}
+// Start fetching repositories
+fetchRepositories();
+// DARK / LIGHT MODE TOGGLE
+
+const themeToggle = document.querySelector("#theme-toggle");
+
+// Get saved theme
+const savedTheme = localStorage.getItem("theme");
+
+// Apply saved theme when page loads
+if (savedTheme === "light") {
+    document.body.classList.add("light");
+    themeToggle.textContent = "🌙";
+    themeToggle.setAttribute("aria-label", "Switch to dark mode");
+} else {
+    document.body.classList.remove("light");
+    themeToggle.textContent = "☀️";
+    themeToggle.setAttribute("aria-label", "Switch to light mode");
+}
+
+// Toggle theme when button is clicked
+themeToggle.addEventListener("click", function () {
+
+    document.body.classList.toggle("light");
+
+    const isLight = document.body.classList.contains("light");
+
+    localStorage.setItem("theme", isLight ? "light" : "dark");
+
+    themeToggle.textContent = isLight ? "🌙" : "☀️";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isLight ? "Switch to dark mode" : "Switch to light mode"
+    );
+
+});
