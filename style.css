@@ -1028,3 +1028,137 @@ html, body {
 .theme-toggle:hover {
     transform: rotate(20deg);
 }
+
+/* =================================
+   CONTACT FORM
+================================= */
+
+.contact-form-container {
+    max-width: 600px;
+    margin: 40px auto 0;
+    padding: 35px;
+    background: var(--card-color);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 18px;
+    text-align: left;
+}
+
+.contact-form-container h3 {
+    color: var(--primary-color);
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text-color, #ffffff);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    background: var(--secondary-color);
+    border: 1px solid #303a55;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9ca3af;
+}
+
+.error-message {
+    display: block;
+    color: #ff6b6b;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: #080b18;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: var(--accent-color);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+#form-status {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .contact-form-container {
+        padding: 22px;
+        margin: 30px 10px 0;
+    }
+}
+
+/* =================================
+   ACCESSIBILITY - KEYBOARD FOCUS
+================================= */
+
+/* Visible focus for links and buttons */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 4px;
+    border-radius: 5px;
+}
+
+/* Visible focus for form fields */
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* Improve error message visibility */
+.error-message {
+    font-weight: 500;
+}
+
+/* Improve success message visibility */
+#form-status {
+    font-size: 15px;
+    line-height: 1.6;
+}

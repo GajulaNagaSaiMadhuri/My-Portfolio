@@ -329,3 +329,81 @@ themeToggle.addEventListener("click", function () {
     );
 
 });
+
+// =================================
+// CONTACT FORM VALIDATION
+// =================================
+
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        // Get form values
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        // Get error elements
+        const nameError = document.getElementById("name-error");
+        const emailError = document.getElementById("email-error");
+        const messageError = document.getElementById("message-error");
+        const formStatus = document.getElementById("form-status");
+
+        // Clear previous errors
+        nameError.textContent = "";
+        emailError.textContent = "";
+        messageError.textContent = "";
+        formStatus.textContent = "";
+
+        let isValid = true;
+
+        // Name validation
+        if (name === "") {
+            nameError.textContent = "Please enter your name.";
+            isValid = false;
+        }
+
+        // Email validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (email === "") {
+            emailError.textContent = "Please enter your email.";
+            isValid = false;
+        } 
+        else if (!emailPattern.test(email)) {
+            emailError.textContent = "Please enter a valid email address.";
+            isValid = false;
+        }
+
+        // Message validation
+        if (message === "") {
+            messageError.textContent = "Please enter your message.";
+            isValid = false;
+        } 
+        else if (message.length < 20) {
+            messageError.textContent =
+                "Message must contain at least 20 characters.";
+            isValid = false;
+        }
+
+        // Stop if validation fails
+        if (!isValid) {
+            return;
+        }
+
+        // Success message
+        formStatus.textContent =
+            "Your message has been validated successfully!";
+
+        formStatus.style.color = "#4ade80";
+
+        // Reset form
+        contactForm.reset();
+
+    });
+
+}
