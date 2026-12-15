@@ -213,34 +213,28 @@ const reposContainer =
     document.querySelector("#repos-container");
 
 // Fetch repositories
-async function fetchRepositories() {
+// Fetch repositories
+function fetchRepositories() {
 
-    try {
+    const repositories = [
 
-        reposContainer.innerHTML = "<p>Loading repositories...</p>";
+        {
+            name: "Continuous-Biometric-Authenticator",
+            description: "A project focused on continuous biometric authentication and user verification.",
+            language: "Not specified",
+            html_url: "https://github.com/GajulaNagaSaiMadhuri/Continuous-Biometric-Authenticator"
+        },
 
-        // Send API request
-        const response = await fetch(githubAPI);
-
-        // Check response
-        if (!response.ok) {
-            throw new Error("Failed to fetch repositories");
+        {
+            name: "Nutrition-advice",
+            description: "A nutrition-focused application designed to provide helpful food and dietary guidance.",
+            language: "Not specified",
+            html_url: "https://github.com/GajulaNagaSaiMadhuri/Nutrition-advice"
         }
 
-        // Convert response into JSON
-        const repositories = await response.json();
+    ];
 
-        // Display repositories
-        displayRepositories(repositories);
-
-    } catch (error) {
-
-        reposContainer.innerHTML =
-            "<p>Unable to load repositories. Please try again later.</p>";
-
-        console.error(error);
-
-    }
+    displayRepositories(repositories);
 
 }
 
